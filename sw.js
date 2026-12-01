@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nutrifirme-v3';
+const CACHE_NAME = 'nutrifirme-v3.1';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.json'];
 
 self.addEventListener('install', (e) => {

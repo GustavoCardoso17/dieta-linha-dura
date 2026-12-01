@@ -40,7 +40,7 @@ const oldV2 = JSON.parse(localStorage.getItem('nutrifirme_v2') || 'null');
 
 let state = JSON.parse(localStorage.getItem('nutrifirme_v3')) || {
   apiKey: oldV2?.apiKey || '',
-  model: 'gemini-2.5-flash',
+  model: 'gemini-3.8-flash',
   enableImages: true,
   calGoal: oldV2?.calGoal || 2370,
   protGoal: oldV2?.protGoal || 170,
@@ -58,6 +58,11 @@ let state = JSON.parse(localStorage.getItem('nutrifirme_v3')) || {
   ],
   profile: { sex: 'M', age: 29, weight: 90, height: 180, goalWeight: 82, activity: 1.55, goal: 'recomp' }
 };
+
+// Migra modelo antigo descontinuado automaticamente
+if (!state.model || state.model === 'gemini-2.5-flash' || state.model === 'gemini-2.0-flash') {
+  state.model = 'gemini-3.8-flash';
+}
 
 // Virada de dia automática
 if (state.date !== TODAY) {
@@ -92,7 +97,7 @@ function openModal(id) {
   if (id === 'catalogModal') renderCatalog();
   if (id === 'configModal') {
     document.getElementById('apiKeyInput').value = state.apiKey;
-    document.getElementById('modelSelect').value = state.model || 'gemini-2.5-flash';
+    document.getElementById('modelSelect').value = state.model || 'gemini-3.8-flash';
     document.getElementById('goalInput').value = state.calGoal;
     document.getElementById('proteinInput').value = state.protGoal;
     document.getElementById('carbInput').value = state.carbGoal;
@@ -264,7 +269,7 @@ async function callGemini(prompt, systemInstruction, jsonMode = false) {
     openModal('configModal');
     throw new Error('NO_KEY');
   }
-  const model = state.model || 'gemini-2.5-flash';
+  const model = state.model || 'gemini-3.8-flash';
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${state.apiKey}`;
   const body = {
     systemInstruction: { parts: [{ text: systemInstruction }] },
