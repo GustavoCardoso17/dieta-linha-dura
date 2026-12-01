@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NutriFirme Pro — Inteligência Nutricional</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#090d16" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">NutriFirme <span class="pro-tag">PRO</span></div>
+          <div class="brand-sub" id="dateLabel">Carregando...</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="streak-pill" title="Dias seguidos na meta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <span id="headerStreak">0d</span>
+        </div>
+        <button class="icon-btn primary-soft" onclick="openModal('quizModal')" title="Recalcular metas">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M12 12 2.1 9.1"/><path d="m12 12 3.9 7.8"/></svg>
+          <span class="hide-sm">Quiz Metas</span>
+        </button>
+        <button class="icon-btn" onclick="openModal('configModal')" title="Configurações">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- DESKTOP NAV / MOBILE BOTTOM BAR -->
+    <nav class="nav-dock">
+      <button class="nav-item active" id="navLog" onclick="switchTab('log')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        <span>Diário</span>
+      </button>
+      <button class="nav-item" id="navPerf" onclick="switchTab('perf')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        <span>Desempenho</span>
+      </button>
+      <button class="nav-item" id="navChal" onclick="switchTab('chal')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        <span>Desafios</span>
+      </button>
+      <button class="nav-item" id="navChat" onclick="switchTab('chat')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Coach IA</span>
+      </button>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- HERO DASHBOARD (ALWAYS VISIBLE ON DIÁRIO) -->
+      <section id="viewLog" class="tab-view">
+        <div class="dashboard-grid">
+          <!-- LEFT COLUMN: METRICS -->
+          <div class="col-stack">
+            <!-- CALORIE RING + MACROS CARD -->
+            <div class="card hero-card">
+              <div class="hero-top">
+                <div class="ring-container">
+                  <svg class="progress-ring" viewBox="0 0 140 140">
+                    <circle class="ring-bg" cx="70" cy="70" r="58" />
+                    <circle class="ring-fg" id="calRing" cx="70" cy="70" r="58" stroke-dasharray="364.42" stroke-dashoffset="364.42" />
+                  </svg>
+                  <div class="ring-center">
+                    <span class="ring-val" id="calLeftBig">2370</span>
+                    <span class="ring-label" id="calLeftLabel">restantes</span>
+                  </div>
+                </div>
+
+                <div class="hero-stats">
+                  <div class="hero-stat-row">
+                    <span class="muted">Consumido</span>
+                    <strong id="calTotal">0 kcal</strong>
+                  </div>
+                  <div class="hero-stat-row">
+                    <span class="muted">Meta Diária</span>
+                    <strong id="calGoal">2370 kcal</strong>
+                  </div>
+                  <div class="discipline-box">
+                    <div class="row-between">
+                      <span class="muted" style="font-size:11px;">Nota de Disciplina</span>
+                      <span class="score-pill" id="disciplineScore">0/100</span>
+                    </div>
+                    <div class="mini-bar"><div id="disciplineBar" class="mini-fill emerald" style="width:0%"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3 MACROS BAR -->
+              <div class="macros-grid">
+                <div class="macro-item">
+                  <div class="row-between"><span class="macro-name">Proteína</span><span class="macro-num"><strong id="protTotal">0</strong>/<span id="protGoal">170</span>g</span></div>
+                  <div class="mini-bar"><div id="protBar" class="mini-fill blue" style="width:0%"></div></div>
+                </div>
+                <div class="macro-item">
+                  <div class="row-between"><span class="macro-name">Carbo</span><span class="macro-num"><strong id="carbTotal">0</strong>/<span id="carbGoal">245</span>g</span></div>
+                  <div class="mini-bar"><div id="carbBar" class="mini-fill amber" style="width:0%"></div></div>
+                </div>
+                <div class="macro-item">
+                  <div class="row-between"><span class="macro-name">Gordura</span><span class="macro-num"><strong id="fatTotal">0</strong>/<span id="fatGoal">72</span>g</span></div>
+                  <div class="mini-bar"><div id="fatBar" class="mini-fill rose" style="width:0%"></div></div>
+                </div>
+              </div>
+
+              <div class="alert-banner" id="alertBox"></div>
+            </div>
+
+            <!-- HYDRATION WIDGET -->
+            <div class="card water-card">
+              <div class="row-between">
+                <div class="row-gap">
+                  <div class="water-icon">💧</div>
+                  <div>
+                    <div class="card-title-sm">Hidratação Diária</div>
+                    <div class="muted-sm"><strong id="waterCurrent">0</strong> / <span id="waterGoal">3150</span> ml</div>
+                  </div>
+                </div>
+                <div class="row-gap">
+                  <button class="chip-btn" onclick="addWater(-250)">-250</button>
+                  <button class="chip-btn cyan" onclick="addWater(250)">+250ml</button>
+                  <button class="chip-btn cyan" onclick="addWater(500)">+500ml</button>
+                </div>
+              </div>
+              <div class="mini-bar" style="margin-top:10px; height:8px;">
+                <div id="waterBar" class="mini-fill cyan-fill" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: ADD FOOD & DIARY -->
+          <div class="col-stack">
+            <!-- SMART ADD FOOD CARD -->
+            <div class="card">
+              <div class="row-between" style="margin-bottom:12px;">
+                <h3 class="section-title">Lançar Refeição</h3>
+                <select id="mealPeriod" class="pill-select">
+                  <option value="Café da Manhã">☕ Café da Manhã</option>
+                  <option value="Almoço">🍛 Almoço</option>
+                  <option value="Lanche / Pré-Treino">🍌 Lanche / Pré-Treino</option>
+                  <option value="Jantar">🌙 Jantar</option>
+                </select>
+              </div>
+
+              <!-- AI NATURAL LANGUAGE BAR -->
+              <div class="ai-input-wrap">
+                <input type="text" id="foodInput" placeholder="Descreva qualquer prato (ex: arroz, feijão e 2 ovos)..." onkeypress="if(event.key==='Enter') logFoodAI()" />
+                <button id="btnLog" class="btn-primary" onclick="logFoodAI()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                  <span>IA</span>
+                </button>
+              </div>
+
+              <div class="quick-actions-row">
+                <button class="btn-ghost" onclick="openModal('catalogModal')">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                  Cardápio Visual (Com Fotos)
+                </button>
+                <button class="btn-ghost" onclick="toggleManualForm()">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                  Manual Offline
+                </button>
+              </div>
+
+              <!-- MANUAL FORM (COLLAPSIBLE) -->
+              <div id="manualForm" class="manual-drawer" style="display:none;">
+                <input type="text" id="manName" placeholder="Nome do alimento (ex: Pão com ovo)" />
+                <div class="grid-4">
+                  <input type="number" id="manKcal" placeholder="Kcal*" />
+                  <input type="number" id="manProt" placeholder="Prot (g)" />
+                  <input type="number" id="manCarb" placeholder="Carb (g)" />
+                  <input type="number" id="manFat" placeholder="Gord (g)" />
+                </div>
+                <button class="btn-secondary full" onclick="logFoodManual()">Salvar Registro Manual</button>
+              </div>
+
+              <div id="aiFeedback" class="coach-toast" style="display:none;"></div>
+            </div>
+
+            <!-- MEALS TIMELINE -->
+            <div class="card">
+              <div class="row-between" style="margin-bottom:10px;">
+                <h3 class="section-title">Diário de Hoje</h3>
+                <button class="btn-text-danger" onclick="resetDay()">Zerar dia</button>
+              </div>
+              <div id="mealList" class="meal-timeline"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DESEMPENHO & PROGRESSO -->
+      <section id="viewPerf" class="tab-view" style="display:none;">
+        <div class="dashboard-grid">
+          <div class="col-stack">
+            <div class="card">
+              <div class="row-between" style="margin-bottom:4px;">
+                <h3 class="section-title">Consumo dos Últimos 7 Dias</h3>
+                <span class="muted-sm">Meta: <strong id="chartGoalLabel">2370</strong> kcal</span>
+              </div>
+              <div class="chart-wrap">
+                <div class="goal-line" id="goalLine"></div>
+                <div class="bar-chart" id="weekChart"></div>
+              </div>
+              <div class="kpi-grid">
+                <div class="kpi-box">
+                  <span class="kpi-val" id="statAvgCal">0</span>
+                  <span class="kpi-label">Média kcal</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-val cyan-text" id="statAvgProt">0g</span>
+                  <span class="kpi-label">Média Prot</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-val emerald-text" id="statStreak">0d</span>
+                  <span class="kpi-label">Dias na Meta</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="section-title" style="margin-bottom:10px;">Resumo Metabólico & Projeção</h3>
+              <div class="kpi-grid">
+                <div class="kpi-box">
+                  <span class="kpi-val" id="statBMI">27.8</span>
+                  <span class="kpi-label">IMC Atual</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-val amber-text" id="statGoalWeight">82 kg</span>
+                  <span class="kpi-label">Peso Meta</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-val" id="statEta">--</span>
+                  <span class="kpi-label">Previsão</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="card">
+              <h3 class="section-title">Evolução de Peso Corporal</h3>
+              <p class="muted-sm" style="margin:4px 0 12px 0;">Pese-se 1x por semana em jejum para acompanhar a tendência real.</p>
+              <div class="ai-input-wrap" style="margin-bottom:14px;">
+                <input type="number" step="0.1" id="weightInput" placeholder="Peso hoje em kg (ex: 89.2)" />
+                <button class="btn-primary" onclick="logWeight()">Salvar</button>
+              </div>
+              <div id="weightHistory" class="weight-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: DESAFIOS & HÁBITOS -->
+      <section id="viewChal" class="tab-view" style="display:none;">
+        <div class="card">
+          <div class="row-between" style="margin-bottom:6px;">
+            <div>
+              <h3 class="section-title">Missões de Disciplina</h3>
+              <p class="muted-sm" style="margin:2px 0 0 0;">Cada missão concluída aumenta sua Nota de Disciplina do dia.</p>
+            </div>
+            <span class="score-pill" id="chalScore">0/4</span>
+          </div>
+          <div class="mini-bar" style="margin:12px 0 16px 0; height:8px;">
+            <div id="chalBar" class="mini-fill emerald" style="width:0%"></div>
+          </div>
+
+          <div id="challengeList" class="chal-list"></div>
+
+          <div class="divider"></div>
+          <label class="field-label">Adicionar Nova Meta / Desafio Diário</label>
+          <div class="ai-input-wrap">
+            <input type="text" id="newChalInput" placeholder="Ex: 30min esteira inclinada / Sem doce pós-almoço" onkeypress="if(event.key==='Enter') addChallenge()" />
+            <button class="btn-primary" onclick="addChallenge()">Criar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: COACH IA -->
+      <section id="viewChat" class="tab-view" style="display:none;">
+        <div class="card chat-card">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div class="row-gap">
+              <div class="coach-avatar">AI</div>
+              <div>
+                <h3 class="section-title" style="margin:0;">Coach Linha-Dura</h3>
+                <span class="muted-sm">Nutrição real, sem gourmetização</span>
+              </div>
+            </div>
+            <button class="btn-ghost" style="padding:6px 10px; font-size:11px;" onclick="clearChat()">Limpar</button>
+          </div>
+
+          <div class="quick-prompts">
+            <button class="prompt-chip" onclick="sendQuickPrompt('Avalie meu dia até agora e me dê um puxão de orelha se precisar.')">📊 Avaliar meu dia</button>
+            <button class="prompt-chip" onclick="sendQuickPrompt('Sugira um jantar barato com o que falta das minhas calorias hoje.')">🍳 Jantar barato</button>
+            <button class="prompt-chip" onclick="sendQuickPrompt('Como bater minha proteína hoje gastando pouco?')">💪 Bater proteína</button>
+            <button class="prompt-chip" onclick="sendQuickPrompt('Estou com vontade de comer besteira, me ajuda a segurar!')">🚨 Segurar recaída</button>
+          </div>
+
+          <div class="chat-box" id="chatBox"></div>
+
+          <div class="ai-input-wrap">
+            <input type="text" id="chatInput" placeholder="Mande sua dúvida ou o que tem na geladeira..." onkeypress="if(event.key==='Enter') sendChat()" />
+            <button id="btnChat" class="btn-primary" onclick="sendChat()">Enviar</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: CARDÁPIO VISUAL COM FOTOS -->
+  <div class="modal-backdrop" id="catalogModal" onclick="if(event.target===this) closeModal('catalogModal')">
+    <div class="modal-sheet">
+      <div class="row-between" style="margin-bottom:12px;">
+        <h3 class="section-title">Cardápio Real & Acessível</h3>
+        <button class="icon-btn" onclick="closeModal('catalogModal')">✕</button>
+      </div>
+      <input type="text" id="catalogSearch" placeholder="Buscar alimento (ex: ovo, frango, banana, arroz)..." oninput="renderCatalog()" style="margin-bottom:10px;" />
+      <div class="cat-pills" id="catalogCategories">
+        <button class="cat-pill active" onclick="setCatalogCat('Todos', this)">Todos</button>
+        <button class="cat-pill" onclick="setCatalogCat('Café', this)">Café</button>
+        <button class="cat-pill" onclick="setCatalogCat('Almoço', this)">Almoço/Jantar</button>
+        <button class="cat-pill" onclick="setCatalogCat('Lanche', this)">Lanches</button>
+      </div>
+      <div id="catalogGrid" class="catalog-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: MINI QUIZ METAS -->
+  <div class="modal-backdrop" id="quizModal" onclick="if(event.target===this) closeModal('quizModal')">
+    <div class="modal-sheet">
+      <div class="row-between" style="margin-bottom:6px;">
+        <h3 class="section-title">🧠 Análise Corporal & Metas</h3>
+        <button class="icon-btn" onclick="closeModal('quizModal')">✕</button>
+      </div>
+      <p class="muted-sm" style="margin:0 0 14px 0;">Calculamos TMB, Gasto Diário, Macros completos (P/C/G) e meta de água.</p>
+
+      <div class="form-grid">
+        <div>
+          <label class="field-label">Sexo</label>
+          <select id="qSex">
+            <option value="M">Masculino</option>
+            <option value="F">Feminino</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Idade</label>
+          <input type="number" id="qAge" value="29" />
+        </div>
+        <div>
+          <label class="field-label">Peso Atual (kg)</label>
+          <input type="number" step="0.1" id="qWeight" value="90" />
+        </div>
+        <div>
+          <label class="field-label">Altura (cm)</label>
+          <input type="number" id="qHeight" value="180" />
+        </div>
+        <div>
+          <label class="field-label">Peso Meta (kg)</label>
+          <input type="number" step="0.1" id="qGoalWeight" value="82" />
+        </div>
+        <div>
+          <label class="field-label">Rotina + Treino</label>
+          <select id="qActivity">
+            <option value="1.2">Sedentário</option>
+            <option value="1.375">Leve (1-2x/sem)</option>
+            <option value="1.55" selected>Moderado (3-5x/sem)</option>
+            <option value="1.725">Intenso (6x/sem + físico)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label class="field-label">Estratégia Principal</label>
+        <select id="qGoal">
+          <option value="recomp" selected>Perder gordura + Ganhar massa magra (Déficit -500 kcal)</option>
+          <option value="cut">Secar mais firme (Déficit -650 kcal)</option>
+          <option value="bulk">Ganho de massa muscular (+250 kcal)</option>
+        </select>
+      </div>
+
+      <button class="btn-primary full" style="margin-top:14px;" onclick="calculateQuiz()">Calcular e Aplicar Plano</button>
+      <div id="quizResult" class="coach-toast" style="display:none; margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIGURAÇÕES -->
+  <div class="modal-backdrop" id="configModal" onclick="if(event.target===this) closeModal('configModal')">
+    <div class="modal-sheet">
+      <div class="row-between" style="margin-bottom:10px;">
+        <h3 class="section-title">⚙️ Configurações</h3>
+        <button class="icon-btn" onclick="closeModal('configModal')">✕</button>
+      </div>
+      <div class="col-stack" style="gap:10px;">
+        <div>
+          <label class="field-label">Gemini API Key (Google AI Studio — salva localmente)</label>
+          <input type="password" id="apiKeyInput" placeholder="Cole sua chave AIza..." />
+        </div>
+        <div>
+          <label class="field-label">Modelo IA</label>
+          <select id="modelSelect">
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Recomendado / Rápido)</option>
+            <option value="gemini-2.0-flash">Gemini 2.0 Flash (Alternativo)</option>
+          </select>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="field-label">Meta Calorias (kcal)</label>
+            <input type="number" id="goalInput" />
+          </div>
+          <div>
+            <label class="field-label">Meta Proteína (g)</label>
+            <input type="number" id="proteinInput" />
+          </div>
+          <div>
+            <label class="field-label">Meta Carbo (g)</label>
+            <input type="number" id="carbInput" />
+          </div>
+          <div>
+            <label class="field-label">Meta Gordura (g)</label>
+            <input type="number" id="fatInput" />
+          </div>
+        </div>
+        <label class="row-gap" style="cursor:pointer; font-size:13px; margin-top:4px;">
+          <input type="checkbox" id="toggleImages" style="width:auto;" checked />
+          <span>Gerar fotos dos alimentos com IA automaticamente</span>
+        </label>
+        <button class="btn-primary full" onclick="saveConfig()">Salvar Alterações</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
